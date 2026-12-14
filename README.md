@@ -1,19 +1,19 @@
 # MCP Server
 
-基于 C++17 实现的 MCP（Model Context Protocol）服务器框架，用于连接 AI 大模型与外部工具、资源和提示词模板。项目实现了 JSON-RPC 2.0 协议栈、HTTP/stdio 双传输层，以及 Tools、Resources、Prompts 三类 MCP 核心能力。
+An MCP (Model Context Protocol) server framework implemented in C++17, designed to connect AI models with external tools, resources, and prompt templates. The project implements the JSON-RPC 2.0 protocol stack, dual HTTP/stdio transports, and the three core MCP capabilities: Tools, Resources, and Prompts.
 
-## 功能特性
+## Features
 
-- JSON-RPC 2.0：支持 Request、Response、Error、Notification 等基础协议模型。
-- 双传输层：支持 stdio 和 HTTP 两种通信方式，适配本地进程通信和 Web 服务场景。
-- MCP Server Core：封装 MCP 初始化、工具列表、资源访问、提示词管理等核心流程。
-- Tools 工具系统：支持动态注册工具，内置 echo、calculate、get_time、get_weather、write_file 等示例工具。
-- Resources 资源系统：支持资源注册、列表查询和内容读取。
-- Prompts 提示词模板：支持参数化 Prompt 注册与消息生成。
-- 日志与配置：基于 spdlog 实现日志输出，支持 JSON 配置文件和命令行参数。
-- 工程化构建：使用 CMake + vcpkg 管理依赖。
+- **JSON-RPC 2.0**: Supports core protocol models such as Request, Response, Error, and Notification.
+- **Dual transports**: Supports both stdio and HTTP communication, covering local inter-process communication and web service scenarios.
+- **MCP Server Core**: Encapsulates core MCP workflows, including initialization, tool listing, resource access, and prompt management.
+- **Tools system**: Supports dynamic tool registration, with built-in example tools such as `echo`, `calculate`, `get_time`, `get_weather`, and `write_file`.
+- **Resources system**: Supports resource registration, listing, and content reading.
+- **Prompts templates**: Supports parameterized prompt registration and message generation.
+- **Logging and configuration**: Logging is implemented with spdlog, and supports JSON configuration files and command-line arguments.
+- **Build tooling**: Uses CMake + vcpkg for dependency management.
 
-## 技术栈
+## Tech Stack
 
 - C++17
 - JSON-RPC 2.0
@@ -23,58 +23,58 @@
 - CMake
 - vcpkg
 
-## 目录结构
+## Project Structure
 
 ```text
 include/
-  config/       配置模块
-  json_rpc/     JSON-RPC 协议与传输层
-  logger/       日志模块
-  mcp/          MCP 类型与服务器核心
+  config/       Configuration module
+  json_rpc/     JSON-RPC protocol and transport layer
+  logger/       Logging module
+  mcp/          MCP types and server core
 src/
   config/
   json_rpc/
   logger/
   mcp/
-  main.cpp      统一服务入口
+  main.cpp      Unified service entry point
 config/
-  config.json   默认配置示例
+  config.json   Default configuration example
 ```
 
-## 构建
+## Build
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
 
-## 使用方式
+## Usage
 
-HTTP 模式：
+HTTP mode:
 
 ```bash
 ./build/mcp_server --mode http --host 0.0.0.0 --port 8080
 ```
 
-stdio 模式：
+stdio mode:
 
 ```bash
 ./build/mcp_server --mode stdio
 ```
 
-同时启用 HTTP 和 stdio：
+Enable both HTTP and stdio:
 
 ```bash
 ./build/mcp_server --mode both
 ```
 
-使用配置文件：
+Use a configuration file:
 
 ```bash
 ./build/mcp_server --config config/config.json
 ```
 
-## 配置示例
+## Configuration Example
 
 ```json
 {
@@ -88,13 +88,13 @@ stdio 模式：
 }
 ```
 
-## 项目说明
+## About the Project
 
-本项目主要用于学习和实践 MCP 协议服务端的工程化实现，重点关注：
+This project is mainly intended for learning and practicing an engineering-oriented implementation of an MCP protocol server, with a focus on:
 
-- MCP 三大能力模块的抽象设计
-- JSON-RPC 协议的请求分发与错误处理
-- HTTP/stdio 双传输层的统一封装
-- C++ 项目的模块划分、配置管理、日志记录和构建流程
+- The abstraction design of MCP's three core capability modules
+- Request dispatch and error handling in the JSON-RPC protocol
+- Unified encapsulation of the HTTP and stdio transport layers
+- C++ project organization: module division, configuration management, logging, and build workflow
 
-仓库中不包含任何真实密钥或私有配置。运行时请根据本地环境调整 `config/config.json`。
+The repository contains no real keys or private configurations. Adjust `config/config.json` to your local environment at runtime.
